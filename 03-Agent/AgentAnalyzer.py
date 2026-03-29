@@ -355,7 +355,7 @@ def main():
             # 存储结果
             record = {
                 "order_id": row.get("order_id", f"ROW_{idx}"),
-                "complaint_text": row.get("complaint_text", "")[:50],  # 截断显示
+                "complaint_text": row.get("complaint_text", ""),
                 "ai_root_cause": ai_result["root_cause"],
                 "ai_department": ai_result["department"],
                 "ai_priority": ai_result["priority"],
@@ -388,7 +388,7 @@ def main():
             # 记录错误但不中断程序
             results.append({
                 "order_id": order_id,
-                "complaint_text": str(row.get("complaint_text", ""))[:50],
+                "complaint_text": str(row.get("complaint_text", "")),
                 "ai_root_cause": "API_ERROR",
                 "ai_department": "客服部-待处理",
                 "ai_priority": "P2",
